@@ -311,6 +311,16 @@ function renderMovie(t){let q=cinematic;if(!q)return false;let elapsed=(t-q.time
 
 
 
+
+function refinePoeFace(){
+ let skinDetail=mat(0xb99a85,.78),lip=mat(0x79504b,.85),iris=mat(0x4a5355,.5),hairDetail=mat(0x302728,.88);
+ oval(0,1.48,.035,.15,.115,.145,skinDetail,person);
+ for(let s of [-1,1]){oval(s*.115,1.59,.145,.085,.075,.058,skinDetail,person);oval(s*.083,1.66,.223,.012,.015,.008,iris,person);let eyelid=oval(s*.083,1.68,.212,.049,.009,.016,skinDetail,person);eyelid.rotation.z=s*.08;oval(s*.027,1.57,.242,.024,.021,.025,skinDetail,person);for(let i=0;i<7;i++){let lock=oval(s*(.07+i*.021),1.84-i*.008,-.015,.052,.085,.19,hairDetail,person);lock.rotation.z=s*(.3+i*.06)}}
+ oval(0,1.515,.192,.066,.009,.017,lip,person);
+ let collar=mat(0xddd2bd,.93);for(let s of [-1,1]){let shape=new THREE.Shape();shape.moveTo(0,0);shape.lineTo(s*.13,.1);shape.lineTo(s*.11,-.12);shape.closePath();let m=new THREE.Mesh(new THREE.ShapeGeometry(shape),collar);m.position.set(0,1.39,.2);person.add(m)}
+}
+refinePoeFace();
+
 let cityRain=null,citySmoke=[],cityCarriage=null;
 function cityDetail(){
  cityRain=null;citySmoke=[];cityCarriage=null;if(room!=='street'&&room!=='harbor')return;
